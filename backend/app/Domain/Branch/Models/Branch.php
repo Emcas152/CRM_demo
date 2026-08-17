@@ -3,16 +3,13 @@
 namespace App\Domain\Branch\Models;
 
 use App\Domain\Staff\Models\StaffMembership;
-use App\Domain\Tenancy\Models\Tenant;
-use Illuminate\Database\Eloquent\Concerns\HasUlids;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Domain\Tenancy\Models\TenantOwnedModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-final class Branch extends Model
+final class Branch extends TenantOwnedModel
 {
-    use HasUlids, SoftDeletes;
+    use SoftDeletes;
 
     protected $attributes = ['is_active' => true];
 
@@ -23,11 +20,6 @@ final class Branch extends Model
     protected function casts(): array
     {
         return ['is_active' => 'boolean'];
-    }
-
-    public function tenant(): BelongsTo
-    {
-        return $this->belongsTo(Tenant::class);
     }
 
     public function staffMemberships(): HasMany

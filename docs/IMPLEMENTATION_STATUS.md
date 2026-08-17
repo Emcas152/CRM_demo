@@ -11,7 +11,7 @@ versionados. Leyenda: `[x]` terminado, `[-]` en progreso, `[ ]` pendiente.
 | 1. Repositorio y entornos | [x] | [x] | Laravel/Angular, Laragon, CI, health y auditorías |
 | 2. Arquitectura y modelo de datos | [x] | [x] | Núcleo ULID, relaciones, errores API y 9 pruebas backend |
 | 3. Autenticación y seguridad | [x] | [x] | Fortify/Sanctum, passkeys, TOTP, dispositivos y 22 pruebas |
-| 4. Multi-tenancy | [ ] | [ ] | Requiere resolver, contexto, scopes y aislamiento |
+| 4. Multi-tenancy | [x] | [x] | Resolver, contexto, scopes, Policy, jobs y aislamiento probado |
 | 5. Roles y permisos | [ ] | [ ] | Matriz diseñada; falta RBAC ejecutable |
 | 6. Empresas, sucursales y branding | [ ] | [ ] | Branding UI base únicamente |
 | 7. Suscripciones | [ ] | [ ] | Diseño inicial; falta gateway y enforcement |
@@ -76,6 +76,22 @@ Resultado de cierre: 22 pruebas backend, 94 aserciones, migración limpia, Pint
 correcto y auditorías Composer/npm sin vulnerabilidades. Build Angular y prueba
 Vitest correctos. La ceremonia passkey real queda incluida en E2E sobre hardware
 WebAuthn durante la Fase 18.
+
+## Fase 4 — aceptación comprobada
+
+- [x] Resolución por dominio personalizado verificado y subdominio.
+- [x] Selección `X-Tenant` solo para usuario con membresía activa.
+- [x] Conflicto rechazado cuando dominio y selección no coinciden.
+- [x] `tenant_id` de query/body ignorado como fuente de contexto.
+- [x] Contexto scoped, inmutable y limpiado después de petición/job.
+- [x] Global scope deny-by-default cuando no existe contexto.
+- [x] Asignación automática de tenant y rechazo de sobrescritura.
+- [x] Policy inicial que verifica entidad, contexto y membresía.
+- [x] Contrato y middleware para propagación explícita en colas.
+- [x] Pruebas de filtración, FK cruzada, dominios, header y jobs.
+
+Resultado de cierre: 32 pruebas backend, 121 aserciones, migración limpia, Pint
+correcto y `composer audit` sin vulnerabilidades.
 
 ## Regla de actualización
 

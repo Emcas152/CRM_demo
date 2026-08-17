@@ -23,9 +23,15 @@ Cada respuesta incluye `X-Correlation-ID`.
 - `GET /api/v1/auth/devices`: listar dispositivos del usuario.
 - `DELETE /api/v1/auth/devices/{publicId}`: revocar un dispositivo propio.
 
+## Contexto empresarial
+
+- `GET /api/v1/tenant/context`: devuelve el tenant activo después de
+  autenticación, email verificado, resolución y membresía activa. Acepta el
+  dominio verificado/subdominio o `X-Tenant`; ignora cualquier `tenant_id` del
+  payload.
+
 La lista exacta y middleware se consulta con:
 
 ```powershell
 php artisan route:list --path=api/v1
 ```
-
