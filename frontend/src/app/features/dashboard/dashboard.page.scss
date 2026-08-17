@@ -1,0 +1,27 @@
+.hero {
+  background:
+    radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--tenant-accent) 55%, transparent), transparent 32%),
+    linear-gradient(135deg, var(--tenant-secondary), var(--tenant-primary));
+}
+
+.module-card {
+  border: 1px solid color-mix(in srgb, var(--tenant-primary) 15%, transparent);
+  box-shadow: 0 14px 40px rgb(15 23 42 / 8%);
+
+  ion-icon {
+    color: var(--tenant-primary);
+    font-size: 2rem;
+  }
+
+  h2 {
+    margin: 1rem 0 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ion-color-medium);
+  }
+}
+

@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@plugin 'daisyui';
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+:root {
+  --tenant-primary: #2563eb;
+  --tenant-secondary: #0f172a;
+  --tenant-accent: #14b8a6;
+  --ion-color-primary: var(--tenant-primary);
+  color-scheme: light dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
