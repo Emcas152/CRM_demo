@@ -45,6 +45,7 @@ tenant: por ejemplo `(tenant_id, sku)` y `(tenant_id, idempotency_key)`.
 - Catálogo: productos inventariables y servicios no inventariables.
 - Inventario: movimientos inmutables, reservas y balance proyectado.
 - Venta: sesión de caja, líneas, pagos, reembolsos e idempotencia.
+- Fidelización: cuenta del cliente, ledger inmutable de puntos, ajustes y vencimiento.
 - Conversación: participantes, mensajes, canal, handoff y herramientas IA.
 - Auditoría: actor, tenant, cambios redactados, red y correlation ID.
 

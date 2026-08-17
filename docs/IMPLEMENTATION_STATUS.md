@@ -10,7 +10,7 @@ versionados. Leyenda: `[x]` terminado, `[-]` en progreso, `[ ]` pendiente.
 |---|---:|---:|---|
 | 1. Repositorio y entornos | [x] | [x] | Laravel/Angular, Laragon, CI, health y auditorías |
 | 2. Arquitectura y modelo de datos | [x] | [x] | Núcleo ULID, relaciones, errores API y 9 pruebas backend |
-| 3. Autenticación y seguridad | [ ] | [ ] | Sanctum/Fortify instalados, aún sin flujos |
+| 3. Autenticación y seguridad | [x] | [x] | Fortify/Sanctum, passkeys, TOTP, dispositivos y 22 pruebas |
 | 4. Multi-tenancy | [ ] | [ ] | Requiere resolver, contexto, scopes y aislamiento |
 | 5. Roles y permisos | [ ] | [ ] | Matriz diseñada; falta RBAC ejecutable |
 | 6. Empresas, sucursales y branding | [ ] | [ ] | Branding UI base únicamente |
@@ -58,8 +58,41 @@ Resultado de cierre: 9 pruebas backend, 28 aserciones, Pint correcto y
 `composer audit` sin vulnerabilidades. Frontend: build y prueba de branding
 correctos, `npm audit` sin vulnerabilidades.
 
+## Fase 3 — aceptación comprobada
+
+- [x] Sesiones web stateful con Sanctum, CSRF y login/logout Fortify.
+- [x] Registro público deshabilitado; futura alta por invitación autorizada.
+- [x] Verificación de email y recuperación/cambio de contraseña.
+- [x] Política fuerte de contraseña y rate limiting por email/IP.
+- [x] TOTP confirmado y códigos de recuperación de un solo uso.
+- [x] Passkeys WebAuthn oficiales con usuario ULID y cliente Angular.
+- [x] Tokens móviles expirables con ability limitada y prefijo de seguridad.
+- [x] Dispositivo, IP y User-Agent registrados; listado y revocación remota.
+- [x] Rotación transaccional y reemplazo de token por instalación.
+- [x] Encabezados CSP, nosniff, frame denial, Referrer y Permissions Policy.
+- [x] Secretos y configuración documentados sin valores reales.
+
+Resultado de cierre: 22 pruebas backend, 94 aserciones, migración limpia, Pint
+correcto y auditorías Composer/npm sin vulnerabilidades. Build Angular y prueba
+Vitest correctos. La ceremonia passkey real queda incluida en E2E sobre hardware
+WebAuthn durante la Fase 18.
+
 ## Regla de actualización
 
 Al cerrar cada fase se registran comandos ejecutados, número de pruebas,
 resultado de auditorías, commit y limitaciones conocidas. Instalar una
 dependencia o crear una maqueta no cuenta como funcionalidad terminada.
+
+## Alcance aprobado para fidelización y venta asistida
+
+- [ ] Clientes autenticados consultan historial de compras y puntos.
+- [ ] Ledger de puntos de fidelidad con reglas por tenant y vencimiento opcional.
+- [ ] Gemini puede preparar carrito con productos o servicios mediante tools autorizados.
+- [ ] Crear una venta exige identidad, tenant seguro, confirmación explícita,
+  idempotencia, Policy, cálculo backend y auditoría completa.
+- [ ] Los productos descuentan inventario bajo bloqueo; los servicios nunca lo descuentan.
+- [ ] Pagos, descuentos excepcionales y operaciones destructivas requieren un
+  flujo financiero autorizado o intervención humana.
+
+Estas tareas se implementan en Catálogo/POS/Fidelización y se exponen a Gemini
+en la Fase 15; Gemini no calcula totales ni escribe ventas directamente.
